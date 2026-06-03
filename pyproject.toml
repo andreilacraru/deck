@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deck-mpe-bridge"
+version = "0.1.0"
+description = "Bridge a Roli MPE controller to a GrandMA2 lighting console over OSC."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Andrei Lacraru" }]
+keywords = ["MPE", "MIDI", "Roli", "GrandMA2", "OSC", "lighting", "DMX"]
+dependencies = [
+    "mido>=1.3",
+    "python-rtmidi>=1.5",
+    "python-osc>=1.8",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+deck = "deck.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

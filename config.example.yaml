@@ -1,0 +1,40 @@
+# Deck — MPE -> GrandMA2 bridge configuration.
+# Copy to config.yaml and edit. All values shown are the defaults.
+
+midi:
+  # Substring matched (case-insensitive) against your MIDI input ports.
+  # Run `deck --list-ports` to see names. null = use the first port found.
+  # A Roli Seaboard usually shows up as e.g. "Seaboard RISE".
+  port_name: null
+  master_channel: 1   # MPE master channel (Roli "lower zone" default)
+  member_low: 2       # first per-note member channel
+  member_high: 16     # last per-note member channel
+
+osc:
+  host: "127.0.0.1"   # IP of the GrandMA2 (or onPC). 127.0.0.1 for local onPC.
+  port: 8000          # OSC input port configured on the console
+  prefix: "gma2"      # the OSC prefix set in the console's OSC config (may be empty)
+  # Address template. Fields available: {prefix} {page} {exec}.
+  # GrandMA2 fader addresses commonly look like: /gma2/page1/fader201
+  fader_template: "/{prefix}/page{page}/fader{exec}"
+  # OSC value that equals a 100% fader. GrandMA2 typically uses 0-100.
+  # Set to 1.0 if your console's FaderRange is normalised to 0-1.
+  fader_range: 100.0
+
+mapping:
+  page: 1             # executor page on the console
+  base_note: 60       # MIDI note (middle C) that selects fixture slot 0
+  num_fixtures: 8     # number of fixture slots; notes wrap modulo this count
+
+  # Which MPE expression axes are active:
+  intensity_from_pressure: true   # press  -> dimmer/intensity
+  color_from_slide: true          # slide (CC74) -> colour / position
+  effect_from_glide: true         # glide (pitch-bend) -> effect parameter
+
+  # First executor of each bank; fixture slot N uses (base + N).
+  intensity_exec_base: 201
+  color_exec_base: 211
+  effect_exec_base: 221
+
+  # Pull a fixture's intensity fader back to 0 when its note is released.
+  zero_intensity_on_release: true
